@@ -4,11 +4,13 @@ import jwt from "jsonwebtoken";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 
-export const dynamic = "force-dynamic"; 
-
 export async function POST(req: Request) {
 
     const JWT_SECRET = process.env.JWT_SECRET as string;
+
+    if (!JWT_SECRET) {
+        throw new Error("JWT_SECRET is missing in environment variables");
+    }
     try {
         await connectDB();
 
