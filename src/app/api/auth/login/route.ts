@@ -4,9 +4,11 @@ import jwt from "jsonwebtoken";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 
-const JWT_SECRET = process.env.JWT_SECRET as string;
+export const dynamic = "force-dynamic"; 
 
 export async function POST(req: Request) {
+
+    const JWT_SECRET = process.env.JWT_SECRET as string;
     try {
         await connectDB();
 
